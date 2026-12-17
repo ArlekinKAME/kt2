@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог товаров</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Каталог товаров</h1>
+    </header>
+
+    <main>
+        <section class="filters">
+            <form id="searchForm">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Поиск товаров..."
+                >
+                <button type="submit">Найти</button>
+            </form>
+
+            <select id="categoryFilter">
+                <option value="">Все категории</option>
+            </select>
+
+            <select id="sortSelect">
+                <option value="">Без сортировки</option>
+                <option value="price-asc">Цена: по возрастанию</option>
+                <option value="price-desc">Цена: по убыванию</option>
+                <option value="rating-asc">Рейтинг: по возрастанию</option>
+                <option value="rating-desc">Рейтинг: по убыванию</option>
+            </select>
+
+            <label>
+                <input type="checkbox" id="favoritesOnly">
+                Только избранное
+            </label>
+
+            <button id="resetButton">Сбросить фильтры</button>
+        </section>
+
+        <section>
+            <h2>Товары</h2>
+
+            <div id="status"></div>
+
+            <div id="productsList" class="products"></div>
+            <input type="text" id="searchInput" placeholder="Поиск товара">
+<button id="searchButton">Найти</button>
+
+<select id="sortSelect">
+    <option value="">Без сортировки</option>
+    <option value="price-asc">Цена по возрастанию</option>
+    <option value="price-desc">Цена по убыванию</option>
+    <option value="rating-asc">Рейтинг по возрастанию</option>
+    <option value="rating-desc">Рейтинг по убыванию</option>
+</select>
+
+<button id="resetButton">Сбросить</button>
+
+<p id="status"></p>
+
+            <button id="loadMoreButton">Загрузить ещё</button>
+        </section>
+
+        <section class="add-section">
+            <h2>Добавить товар</h2>
+
+            <form id="addProductForm" novalidate>
+
+                <div class="form-group">
+                    <label for="productTitle">Название</label>
+                    <input type="text" id="productTitle">
+                    <small class="error" id="titleError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="productPrice">Цена</label>
+                    <input type="number" id="productPrice" step="any">
+                    <small class="error" id="priceError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="productCategory">Категория</label>
+                    <select id="productCategory">
+                        <option value="">Выберите категорию</option>
+                    </select>
+                    <small class="error" id="categoryError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="productDescription">Описание</label>
+                    <textarea id="productDescription"></textarea>
+                    <small class="error" id="descriptionError"></small>
+                </div>
+
+                <button type="submit" id="addButton">
+                    Добавить товар
+                </button>
+
+                <div id="addStatus"></div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Модальное окно -->
+
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal">
+            <button id="closeModal" class="close-button">×</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+</body>
+</html>
